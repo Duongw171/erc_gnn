@@ -1,0 +1,53 @@
+# ── Paths ──────────────────────────────────────────
+paths:
+  data_root:    "D:/data/IEMOCAP_full_release"
+  meld_root:    "C:/Users/LOQ/Downloads/erc_gnn/data/MELD"
+  features_dir: "data/features/meld"
+  meta_csv:     "data/meld_meta.csv"
+  checkpoint:   "checkpoints/best_model.pt"
+
+# ── Dataset ────────────────────────────────────────
+dataset:
+  emotions: ["happy", "excited", "sad", "angry", "neutral", "frustrated"]
+  sessions:
+    train: [1, 2, 3]
+    val:   [4]
+    test:  [5]
+
+# ── Feature Extraction ─────────────────────────────
+features:
+  text:
+    model:       "bert-base-uncased"
+    max_length:  128
+    dim:         768
+  audio:
+    model:       "facebook/wav2vec2-base"
+    max_sec:     10
+    sample_rate: 16000
+    dim:         768
+  video:
+    model:       "resnet50"
+    n_frames:    10
+    dim:         2048
+
+# ── Graph ──────────────────────────────────────────
+graph:
+  window_size: 10
+
+# ── Model ──────────────────────────────────────────
+model:
+  hidden_dim:  256
+  n_heads:     4
+  n_layers:    2
+  dropout:     0.3
+  type:        "GCN"
+
+# ── Training ───────────────────────────────────────
+training:
+  epochs:       100
+  batch_size:   16
+  lr:           3.0e-4
+  weight_decay: 1.0e-4
+  fp16:         true
+  patience:     20
+  seed:         42
